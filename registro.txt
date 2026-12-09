@@ -1,0 +1,96 @@
+REGISTRO DO DESAFIO TÉCNICO — ESTÁGIO
+Candidata: Tatiane Weitzel
+Vaga: Estágio em Desenvolvimento de Software e/ou Inteligência Artificial
+
+1. IA UTILIZADA
+ChatGPT (GPT-6).
+
+2. PRIMEIRO PEDIDO ENVIADO À IA
+"Leia os trechos 01 a 09 do desafio técnico. Para cada proposta A a G, extraia:
+(a) custo total em reais, (b) prazo de entrega dos materiais em dias úteis e
+(c) quantidade de pessoas atendidas. Considere somente a versão final de cada
+proposta. Use null quando o dado não estiver informado. Para cada valor, indique
+o número do trecho de origem. Não confunda prazo de emissão de nota fiscal com
+prazo de entrega dos materiais. Retorne os sete registros no formato JSON."
+
+3. PRIMEIRA RESPOSTA DA IA (REGISTRADA ANTES DA CONFERÊNCIA)
+Esta é a extração inicial registrada para este exercício, antes da validação
+manual e da geração do arquivo final:
+
+A: custo_reais=2400; prazo_dias_uteis=4; pessoas=60; fontes=01, 01, 01.
+B: custo_reais=2500; prazo_dias_uteis=3; pessoas=60; fontes=03, 03, 03.
+C: custo_reais=3100; prazo_dias_uteis=2; pessoas=90; fontes=04, 04, 04.
+D: custo_reais=2200; prazo_dias_uteis=null; pessoas=80; fontes=05, null, 05.
+E: custo_reais=1800; prazo_dias_uteis=6; pessoas=70; fontes=07, 07, 07.
+F: custo_reais=3000; prazo_dias_uteis=5; pessoas=50; fontes=08, 08, 08.
+G: custo_reais=0; prazo_dias_uteis=5; pessoas=20; fontes=09, 09, 09.
+
+4. CONFERÊNCIA COM OS TEXTOS ORIGINAIS
+- A: trecho 01. "R$ 2,4 mil" foi convertido para R$ 2.400; prazo 4 dias úteis;
+  atendimento de até 60 pessoas.
+- B: o trecho 02 é preliminar e foi substituído pelo trecho 03. Foram usados
+  exclusivamente os dados da versão final: R$ 2.500, 3 dias úteis e 60 pessoas.
+- C: trecho 04 informa 90 pessoas, 2 dias úteis e total de R$ 3.100.
+- D: trecho 05 informa R$ 2.200 e 80 pessoas, mas não informa a entrega.
+  O trecho 06 informa somente o prazo de envio da nota fiscal (2 dias úteis);
+  a entrega dos materiais segue em aberto. Portanto, prazo e fonte do prazo
+  permanecem null.
+- E: trecho 07 informa R$ 1.800, 70 pessoas e entrega em 6 dias úteis.
+- F: trecho 08 informa R$ 3.000, 50 pessoas e entrega em 5 dias úteis.
+  Os dois limites são inclusivos, então a proposta é elegível.
+- G: trecho 09 informa custo total de R$ 0, entrega em 5 dias úteis e material
+  para 20 pessoas. Zero é um valor informado, não ausência de dado.
+
+Não foi necessária correção numérica na extração inicial registrada. A
+conferência mais cuidadosa foi feita na proposta B (versão final), na proposta
+D (nota fiscal não equivale à entrega) e na proposta G (custo zero válido).
+
+5. RESULTADO DA CLASSIFICAÇÃO
+Aprovadas, em ordem:
+1º A — R$ 2.400, 4 dias úteis, 60 pessoas.
+2º B — R$ 2.500, 3 dias úteis, 60 pessoas.
+3º F — R$ 3.000, 5 dias úteis, 50 pessoas.
+4º G — R$ 0, 5 dias úteis, 20 pessoas.
+
+Fora da classificação:
+- C: custo de R$ 3.100 ultrapassa o limite de R$ 3.000.
+- D: prazo de entrega dos materiais não informado.
+- E: prazo de 6 dias úteis ultrapassa o limite de 5 dias úteis.
+
+A proposta A ficou em primeiro porque A e B atendem 60 pessoas. No desempate,
+vence a de menor custo: R$ 2.400 contra R$ 2.500.
+
+6. TESTES DO PROGRAMA
+Os testes abaixo foram executados com Python 3, usando a função de avaliação e
+a classificação implementadas em classificar.py.
+
+Teste 1 — limites inclusivos:
+Entrada: custo=3000, prazo=5, pessoas=10.
+Esperado: aprovada, pois custo e prazo iguais aos limites são permitidos.
+Obtido: aprovada. Resultado conforme o esperado.
+
+Teste 2 — custo acima do limite:
+Entrada: custo=3001, prazo=5, pessoas=10.
+Esperado: reprovada por ultrapassar o limite de custo.
+Obtido: reprovada com motivo de custo acima de R$ 3.000. Resultado conforme
+o esperado.
+
+Teste 3 — dado ausente:
+Entrada: custo=1000, prazo=null, pessoas=10.
+Esperado: fora da classificação por falta do prazo de entrega.
+Obtido: fora da classificação com motivo "dado não informado: prazo de entrega".
+Resultado conforme o esperado.
+
+Teste 4 — custo zero:
+Entrada: custo=0, prazo=5, pessoas=10.
+Esperado: aprovada, pois zero é um valor informado e os limites são atendidos.
+Obtido: aprovada. Resultado conforme o esperado.
+
+7. COMO EXECUTAR
+Deixe propostas.json e classificar.py na mesma pasta e execute:
+    python classificar.py
+No Windows, também é possível executar:
+    py classificar.py
+
+O programa não faz chamadas à IA. Ele lê os dados conferidos do JSON,
+aplica as regras localmente e imprime aprovadas e propostas fora da classificação.
